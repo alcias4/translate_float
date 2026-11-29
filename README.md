@@ -1,5 +1,8 @@
 #### app
 
+##
+
+hf auth login
 
 require :
 # for windows 
@@ -20,20 +23,20 @@ flet pack src/main.py \
     --yes \
     -- --paths . --clean
 
-uv run flet pack src/main.py \
-    --name Translator_camilo \
-    --onedir \
-    --add-data "src/assets:assets" \
-    --yes \
-    -- --paths src \
-    --collect-all language_tags \
-    --collect-all misaki \
-    --collect-all phonemizer \
-    --collect-all segments \
-    --collect-all csvw \
-    --collect-all kokoro \
-    --collect-all en_core_web_sm \
-    --copy-metadata en-core-web-sm \
+uv run flet pack src/main.py `
+    --name Translator_camilo `
+    --product-name "Translator Camilo" `
+    --file-description "AI Desktop Translator" `
+    --file-version "0.2.0.0" `
+    --product-version "0.2.0" `
+    --icon src/assets/translator_icon.ico `
+    --onedir `
+    --add-data "src/assets:assets" `
+    --yes `
+    -- --paths src `
+    --collect-all ptts `
+    --copy-metadata ptts `
+    --clean `
     --log-level INFO
 
 ## 2. parts
@@ -44,18 +47,19 @@ uv run flet pack src/main.py \
 # windows 
 
 uv run flet pack src/main.py `
-    --name Translator_camilo `
+    --name Translator_v2 `
+    --product-name "Translator Camilo" `
+    --file-description "AI Translator" `
+    --icon src/assets/translator_icon.ico `
     --onedir `
     --add-data "src/assets:assets" `
     --yes `
     -- --paths src `
-    --collect-all language_tags `
-    --collect-all misaki `
-    --collect-all phonemizer `
-    --collect-all segments `
-    --collect-all csvw `
-    --collect-all kokoro `
-    --collect-all espeakng_loader `
-    --collect-all en_core_web_sm `
-    --copy-metadata en-core-web-sm `
+    --collect-all ptts `
+    --copy-metadata ptts `
+    --clean `
     --log-level INFO
+
+# upgrade
+
+uv sync --upgrade-package flet --upgrade-package flet-cli --upgrade-package flet-desktop

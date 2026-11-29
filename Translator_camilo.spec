@@ -5,20 +5,8 @@ from PyInstaller.utils.hooks import copy_metadata
 datas = [('src/assets', 'assets')]
 binaries = []
 hiddenimports = []
-datas += copy_metadata('en-core-web-sm')
-tmp_ret = collect_all('language_tags')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('misaki')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('phonemizer')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('segments')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('csvw')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('kokoro')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-tmp_ret = collect_all('en_core_web_sm')
+datas += copy_metadata('ptts')
+tmp_ret = collect_all('ptts')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
@@ -53,6 +41,8 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    version='C:/Users/camil/AppData/Local/Temp/98ffa71e-326e-4e12-b532-ab3610e8dc1a',
+    icon=['src/assets/translator_icon.ico'],
 )
 coll = COLLECT(
     exe,

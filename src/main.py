@@ -12,7 +12,8 @@ if sys.stderr is None:
 import flet as ft
 import pyperclip
 from logic.translate import translate_text
-from logic.text_to_voice import text_voice
+from logic.ptts_voice import txt_voice
+
 import subprocess
 import platform
 import asyncio
@@ -35,20 +36,20 @@ def App()-> ft.Control:
         set_txtTrans(result)
 
     async def handle_audio(e: ft.Event[ft.Button]) -> None:
-        paths =await text_voice(text=text)
+        path =await txt_voice(text=text)
 
         match platform.system():
             case "Windows":
                 import winsound
-                for path in paths:
-                    await asyncio.to_thread(
-                        winsound.PlaySound, # type: ignore
-                        str(path),
-                        winsound.SND_FILENAME # type: ignore
-                    )
+                
+                await asyncio.to_thread(
+                    winsound.PlaySound, # type: ignore
+                    str(path),
+                    winsound.SND_FILENAME # type: ignore
+                )
             case "linux":
-                for path in paths:
-                    subprocess.run(["pw-play", str(path)], check=True)
+                
+                subprocess.run(["pw-play", str(path)], check=True)
             case _:
                 raise NotImplementedError(
                     "Unsupported operating system"
@@ -165,7 +166,7 @@ def main(page: ft.Page) -> None:
     page.window.width = 500
     page.window.height =  600
     page.render(App)
-
+    page.window.icon = "translator_icon.ico"
 
 if __name__ == "__main__":
     ft.run(main)
